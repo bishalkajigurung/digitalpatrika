@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+:root
+{
+    --primary-color: #2d2652;
+    --secondary-color: #d1612c;
+    --text-color: #151515;
+    --bg-color: #d2cccc;
+
+}
+
+body{
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Google Sans", sans-serif;
+}
+
+.container{
+    width: 90%;
+    margin: 0 auto;
+}
