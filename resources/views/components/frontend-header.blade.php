@@ -1,3 +1,4 @@
+
 <!-- Header -->
 <header class="bg-white shadow-sm sticky top-0 z-50">
 
@@ -32,14 +33,13 @@
 
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-8 text-base font-medium">
-                <a href="#" class="hover:text-red-700 transition-colors">गृहपृष्ठ</a>
-                <a href="#" class="hover:text-red-700 transition-colors">समाचार</a>
-                <a href="#" class="hover:text-red-700 transition-colors">मनोरञ्जन</a>
-                <a href="#" class="hover:text-red-700 transition-colors">खेलकुद</a>
-                <a href="#" class="hover:text-red-700 transition-colors">विचार</a>
-                <a href="#" class="hover:text-red-700 transition-colors">शिक्षा</a>
-                <a href="#" class="hover:text-red-700 transition-colors">स्वास्थ्य</a>
-                <a href="#" class="hover:text-red-700 transition-colors">अर्थतन्त्र</a>
+                <a href="{{ route('home') }}" class="hover:text-red-700 transition-colors">गृहपृष्ठ</a>
+                @foreach ($categories as $category)
+
+                <a href="{{ route('category', $category->slug) }}" class="hover:text-red-700 transition-colors">{{ $category->title }}</a>
+
+
+                @endforeach
             </nav>
 
             <!-- Right Side -->
@@ -64,19 +64,25 @@
         </div>
     </div>
 
+    <!-- Header Advertise -->
+
+    @if ($header_advertise)
+    <div>
+        <a href="{{ $header_advertise->redirect_url}}" target="_blank">
+            <img class="w-full h-auto max-h-[400px] object-cover rounded-xl" src="{{ $header_advertise->image }}" alt="header banner">
+        </a>
+    </div>
+    @endif
+
 </header>
 
 <!-- Mobile Menu -->
 <div id="mobile-menu" class="hidden md:hidden bg-white border-b shadow-sm">
     <nav class="flex flex-col px-6 py-8 gap-6 text-lg font-medium">
-        <a href="#" class="py-2">गृहपृष्ठ</a>
-        <a href="#" class="py-2">समाचार</a>
-        <a href="#" class="py-2">मनोरञ्जन</a>
-        <a href="#" class="py-2">खेलकुद</a>
-        <a href="#" class="py-2">विचार</a>
-        <a href="#" class="py-2">शिक्षा</a>
-        <a href="#" class="py-2">स्वास्थ्य</a>
-        <a href="#" class="py-2">अर्थतन्त्र</a>
+        <a href="{{ route('home') }}" class="py-2">गृहपृष्ठ</a>
+        @foreach ($categories as $category)
+        <a href="#" class="py-2">{{ $category->title }}</a>
+        @endforeach
     </nav>
 </div>
 
