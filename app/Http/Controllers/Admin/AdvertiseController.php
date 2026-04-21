@@ -39,6 +39,8 @@ class AdvertiseController extends Controller
 
         $advertise = new Advertise();
         $advertise->company_name = $request->company_name;
+        $advertise->title = $request->title;
+        $advertise->description = $request->description;
         $advertise->redirect_url = $request->redirect_url;
         $advertise->contact = $request->contact;
         $advertise->ad_position = $request->ad_position;
@@ -91,6 +93,8 @@ class AdvertiseController extends Controller
 
         $advertise = Advertise::find($id);
         $advertise->company_name = $request->company_name;
+        $advertise->title = $request->title;
+        $advertise->description = $request->description;
         $advertise->redirect_url = $request->redirect_url;
         $advertise->contact = $request->contact;
         $advertise->ad_position = $request->ad_position;

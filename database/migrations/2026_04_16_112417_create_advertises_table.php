@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->enum("ad_position", ["header", "home_page", "other_page"]);
             $table->string("image");
+            $table->string("title")->nullable();
+            $table->string("description")-> nullable();
             $table->string("redirect_url");
             $table->date("expiry_date");
             $table->string("company_name");

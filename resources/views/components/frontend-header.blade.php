@@ -74,7 +74,7 @@
         <div class="container">
             <a href="{{ $header_advertise->redirect_url }}" target="_blank">
                 <img class="w-full h-auto max-h-[400px] object-cover rounded-xl" src="{{ $header_advertise->image }}"
-                    alt="header banner">
+                    alt="">
             </a>
         </div>
     @endif

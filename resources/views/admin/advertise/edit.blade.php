@@ -21,6 +21,24 @@
                     @enderror
                 </div>
 
+                <div class="my-3">
+                    <label for="title">Ad Title <span class="text-danger">*</span></label>
+                    <input type="text" name="title" id="title" class="form-control"
+                        value="{{ old('title', $advertise->title) }}">
+                    @error('title')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
+                </div>
+
+                <div class="my-3">
+                    <label for="description">Ad description <span class="text-danger">*</span></label>
+                    <input type="text" name="description" id="description" class="form-control"
+                        value="{{ old('description', $advertise->description) }}">
+                    @error('company_name')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
+                </div>
+
                 <div class="row">
 
                     <div class="my-3 col-6">

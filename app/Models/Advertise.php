@@ -6,5 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Advertise extends Model
 {
-    //
+    protected $casts = [
+        "expiry_date" => "date"
+    ];
 }

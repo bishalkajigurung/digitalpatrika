@@ -1,7 +1,7 @@
 <x-frontend-layout title="Home" description="Digital Patrika - Online News Portal in Nepal"
     keywords="digital patrika, nepali news, nepal news, online newspaper">
 
-    <!-- Hero + Most Viewed Section -->
+    <!--  Section -->
     <section class="py-10 md:py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
@@ -87,7 +87,7 @@
                             @endforeach
                         </div>
 
-                        <!-- Redesigned Advertisement - Simple Image Only (Full Width) -->
+                        <!-- Advertisement -->
                         @if ($home_advertises->count() > 0)
                             <div class="mt-12 space-y-8">
                                 @foreach ($home_advertises as $ad)

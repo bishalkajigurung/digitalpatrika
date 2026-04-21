@@ -15,6 +15,8 @@
                                 SN
                             </th>
                             <th>Company Name</th>
+                            <th>Title</th>
+                            <th>Description</th>
                             <th>Image</th>
                             <th>Contact</th>
                             <th>Ad Position</th>
@@ -29,6 +31,8 @@
                                     {{ ++$i }}
                                 </td>
                                 <td>{{ $advertise->company_name }}</td>
+                                <td>{{ $advertise->title }}</td>
+                                <td>{{ $advertise->description }}</td>
                                 <td>
                                     <img src="{{ asset($advertise->image) }}" width="80" alt="">
                                 </td>
