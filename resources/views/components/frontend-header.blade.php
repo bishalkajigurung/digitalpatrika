@@ -1,6 +1,5 @@
-
 <!-- Header -->
-<header class="bg-white shadow-sm sticky top-0 z-50">
+<header class="bg-white shadow-sm top-0 z-50">
 
     <!-- Top Bar -->
     <div class="bg-red-700 text-white py-2 text-sm">
@@ -12,7 +11,7 @@
             </div>
 
             <!-- Login Button -->
-            <a href="{{route('login')}}"
+            <a href="{{ route('login') }}"
                 class="px-6 py-3 text-sm font-semibold border border-gray-300 rounded-3xl hover:bg-gray-50 transition-colors">
                 Sign In
             </a>
@@ -35,10 +34,8 @@
             <nav class="hidden md:flex items-center gap-8 text-base font-medium">
                 <a href="{{ route('home') }}" class="hover:text-red-700 transition-colors">गृहपृष्ठ</a>
                 @foreach ($categories as $category)
-
-                <a href="{{ route('category', $category->slug) }}" class="hover:text-red-700 transition-colors">{{ $category->title }}</a>
-
-
+                    <a href="{{ route('category', $category->slug) }}"
+                        class="hover:text-red-700 transition-colors">{{ $category->title }}</a>
                 @endforeach
             </nav>
 
@@ -46,9 +43,16 @@
             <div class="flex items-center gap-4">
                 <!-- Search Bar -->
                 <div class="relative hidden sm:block">
-                    <input type="text" placeholder="Search news..."
-                        class="bg-gray-100 border border-gray-200 focus:border-red-500 w-80 pl-12 py-3 rounded-3xl text-sm focus:outline-none transition-all">
-                    <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <form action="{{ route('search') }}" method="GET" class="relative group">
+                        <input type="search" id="search" name="q" placeholder="Search news..."
+                            class="bg-gray-100 border border-gray-200 focus:border-red-700 w-80 pl-12 py-3 rounded-3xl text-sm focus:outline-none transition-all focus:bg-white focus:ring-1 focus:ring-red-200"
+                            autocomplete="off">
+
+                        <button type="submit"
+                            class="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-700 transition-colors">
+                            <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                        </button>
+                    </form>
                 </div>
 
                 <!-- Mobile Menu Button -->
@@ -67,11 +71,12 @@
     <!-- Header Advertise -->
 
     @if ($header_advertise)
-    <div>
-        <a href="{{ $header_advertise->redirect_url}}" target="_blank">
-            <img class="w-full h-auto max-h-[400px] object-cover rounded-xl" src="{{ $header_advertise->image }}" alt="header banner">
-        </a>
-    </div>
+        <div class="container">
+            <a href="{{ $header_advertise->redirect_url }}" target="_blank">
+                <img class="w-full h-auto max-h-[400px] object-cover rounded-xl" src="{{ $header_advertise->image }}"
+                    alt="header banner">
+            </a>
+        </div>
     @endif
 
 </header>
@@ -81,7 +86,7 @@
     <nav class="flex flex-col px-6 py-8 gap-6 text-lg font-medium">
         <a href="{{ route('home') }}" class="py-2">गृहपृष्ठ</a>
         @foreach ($categories as $category)
-        <a href="#" class="py-2">{{ $category->title }}</a>
+            <a href="#" class="py-2">{{ $category->title }}</a>
         @endforeach
     </nav>
 </div>
